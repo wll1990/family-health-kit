@@ -1,0 +1,84 @@
+<!-- 记录详情页 -->
+<view class="container">
+  <view class="loading-text" wx:if="{{loading}}">加载中...</view>
+
+  <block wx:if="{{!loading && record}}">
+    <!-- 查看模式 -->
+    <view wx:if="{{!editing}}">
+      <view class="card detail-card">
+        <view class="temp-display">
+          <text class="detail-temp {{record.tempClass}}">{{record.temperature}}°C</text>
+          <view class="temp-label {{record.tempClass}}">
+            <text wx:if="{{record.temperature > 38.5}}">高烧</text>
+            <text wx:elif="{{record.temperature >= 37.3}}">低烧</text>
+            <text wx:else>正常</text>
+          </view>
+        </view>
+
+        <view class="detail-info">
+          <view class="info-row">
+            <text class="info-label">测量时间</text>
+            <text class="info-value">{{record.recordTimeStr}}</text>
+          </view>
+          <view class="info-row" wx:if="{{record.medicine}}">
+            <text class="info-label">用药</text>
+            <text class="info-value tag tag-red">💊 {{record.medicine}}</text>
+          </view>
+          <view class="info-row" wx:if="{{record.symptoms}}">
+            <text class="info-label">症状</text>
+            <view class="flex-wrap">
+              <text class="tag tag-orange" wx:for="{{record.symptoms.split(',')}}" wx:key="*this">{{item}}</text>
+            </view>
+          </view>
+          <view class="info-row" wx:if="{{record.notes}}">
+            <text class="info-label">备注</text>
+            <text class="info-value">{{record.notes}}</text>
+          </view>
+          <view class="info-row" wx:if="{{record.voice_text}}">
+            <text class="info-label">语音原文</text>
+            <text class="info-value voice-text">"{{record.voice_text}}"</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">记录方式</text>
+            <text class="info-value">{{record.record_type === 'voice' ? '🎤 语音' : '✏️ 手动'}}</text>
+          </view>
+        </view>
+
+        <view class="detail-actions flex-between mt-30">
+          <button class="btn-secondary" bindtap="startEdit">编辑</button>
+          <button class="btn-danger" bindtap="deleteRecord">删除</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 编辑模式 -->
+    <view wx:if="{{editing}}" class="card">
+      <view class="form-group">
+        <text class="form-label">体温 (°C)</text>
+        <input class="form-input" type="digit" value="{{editTemp}}" bindinput="onTempEditInput" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">用药</text>
+        <input class="form-input" value="{{editMedicine}}" bindinput="onMedEditInput" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">症状</text>
+        <input class="form-input" value="{{editSymptoms}}" bindinput="onSymEditInput" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">备注</text>
+        <textarea class="form-textarea" value="{{editNotes}}" bindinput="onNotesEditInput" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">时间</text>
+        <picker mode="time" value="{{editTime}}" bindchange="onTimeEditChange">
+          <view class="time-picker-btn">{{editTime}}</view>
+        </picker>
+      </view>
+      <view class="flex-between mt-30">
+        <button class="btn-secondary" bindtap="cancelEdit">取消</button>
+        <button class="btn-primary" bindtap="saveEdit">保存</button>
+      </view>
+    </view>
+  </block>
+</view>

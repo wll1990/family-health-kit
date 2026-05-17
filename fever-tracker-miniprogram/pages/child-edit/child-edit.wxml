@@ -1,0 +1,36 @@
+<!-- 添加/编辑宝宝 -->
+<view class="container">
+  <view class="card">
+    <view class="form-group">
+      <text class="form-label">宝宝名字 *</text>
+      <input class="form-input" placeholder="请输入名字" value="{{name}}" bindinput="onNameInput" maxlength="20" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">性别</text>
+      <view class="gender-selector">
+        <view class="gender-btn {{gender === 'boy' ? 'active' : ''}}" data-gender="boy" bindtap="selectGender">
+          <text class="gender-icon">👦</text>
+          <text>男孩</text>
+        </view>
+        <view class="gender-btn {{gender === 'girl' ? 'active' : ''}}" data-gender="girl" bindtap="selectGender">
+          <text class="gender-icon">👧</text>
+          <text>女孩</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">出生日期</text>
+      <picker mode="date" value="{{birthDate}}" bindchange="onDateChange" end="{{today}}">
+        <view class="date-picker-btn">
+          {{birthDate || '选择出生日期'}}
+        </view>
+      </picker>
+    </view>
+
+    <button class="btn-primary" bindtap="save" disabled="{{saving}}" loading="{{saving}}">
+      保存
+    </button>
+  </view>
+</view>

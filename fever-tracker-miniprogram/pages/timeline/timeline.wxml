@@ -1,0 +1,81 @@
+<!-- 发烧时间线页 -->
+<view class="container">
+  <!-- 状态概览卡片 -->
+  <view class="card status-card" wx:if="{{status}}">
+    <view class="flex-between">
+      <text class="status-name">{{status.child_name}}</text>
+      <text class="status-trend">{{status.trendText}}</text>
+    </view>
+    <view class="status-temp-row flex-between mt-20">
+      <view class="flex-col">
+        <text class="status-latest-temp {{status.tempClass}}">{{status.latestTemperature || '--'}}°C</text>
+        <text class="text-sm text-secondary">最新体温</text>
+      </view>
+      <view class="flex-col text-center">
+        <text class="status-duration">{{status.feverDurationHours}}h</text>
+        <text class="text-sm text-secondary">发烧时长</text>
+      </view>
+      <view class="flex-col text-center">
+        <text class="status-count">{{status.totalRecords}}</text>
+        <text class="text-sm text-secondary">总记录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 图表区域 -->
+  <view class="card chart-card">
+    <view class="flex-between mb-20" bindtap="toggleChart">
+      <text class="chart-title">体温趋势图</text>
+      <text class="toggle-btn">{{showChart ? '收起' : '展开'}}</text>
+    </view>
+    <view class="chart-container" wx:if="{{showChart && records.length > 0}}">
+      <canvas type="2d" id="tempChart" class="temp-chart"></canvas>
+    </view>
+    <view class="chart-empty" wx:if="{{showChart && records.length === 0}}">
+      <text>暂无数据</text>
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="records-section">
+    <text class="section-title">记录列表</text>
+
+    <block wx:for="{{groupedRecords}}" wx:key="date">
+      <view class="date-group">
+        <text class="date-divider">{{item.date}}</text>
+
+        <view class="record-item card" wx:for="{{item.records}}" wx:for-item="record"
+              wx:key="id" data-id="{{record.id}}" bindtap="goToDetail">
+          <view class="flex-between">
+            <view class="flex-row">
+              <text class="record-time">{{record.recordTimeStr}}</text>
+              <text class="record-temp {{record.tempClass}}">{{record.temperature}}°C</text>
+            </view>
+            <view class="flex-row">
+              <text class="record-type" wx:if="{{record.record_type === 'voice'}}">🎤</text>
+              <text class="record-type" wx:else>✏️</text>
+              <text class="arrow">›</text>
+            </view>
+          </view>
+          <view class="record-detail mt-10" wx:if="{{record.medicine || record.symptoms}}">
+            <text class="tag tag-red" wx:if="{{record.medicine}}">💊 {{record.medicine}}</text>
+            <text class="tag tag-orange" wx:for="{{record.symptoms}}" wx:key="*this"
+                  wx:if="{{record.symptoms}}" wx:for-item="s">{{s}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view class="loading-text" wx:if="{{loading}}">加载中...</view>
+    <view class="empty-state" wx:if="{{!loading && records.length === 0}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">还没有发烧记录</text>
+      <text class="empty-hint">去"记录"页面添加宝宝的第一次体温记录</text>
+    </view>
+  </view>
+
+  <!-- 导出按钮 -->
+  <view class="export-btn" wx:if="{{records.length > 0}}" bindtap="exportText">
+    <text>📤 复制文字发给医生</text>
+  </view>
+</view>

@@ -1,0 +1,45 @@
+<!-- 首页 - 孩子列表 -->
+<view class="container">
+  <!-- 孩子列表 -->
+  <view class="children-list" wx:if="{{!loading}}">
+    <view class="card child-card {{item.tempBgClass}}"
+          wx:for="{{children}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="goToTimeline">
+      <view class="flex-between">
+        <view class="flex-row">
+          <text class="child-avatar">{{item.avatar}}</text>
+          <view class="ml-10">
+            <text class="child-name">{{item.name}}</text>
+            <view class="flex-row mt-10">
+              <text class="temp-status {{item.tempClass}}">{{item.tempStatusText}}</text>
+              <text class="text-sm text-secondary ml-10" wx:if="{{item.totalRecords > 0}}">{{item.totalRecords}}次记录</text>
+            </view>
+          </view>
+        </view>
+        <view class="flex-row">
+          <view class="record-btn" catchtap="goToRecord" data-id="{{item.id}}">
+            <text class="record-btn-text">+</text>
+          </view>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && children.length === 0}}">
+    <text class="empty-icon">👶</text>
+    <text class="empty-text">还没有添加宝宝</text>
+    <text class="empty-hint">请先在网页版 HydroRemind 中添加家庭成员（设置为儿童）</text>
+  </view>
+
+  <!-- Loading -->
+  <view class="loading-text" wx:if="{{loading}}">加载中...</view>
+
+  <!-- 添加按钮 -->
+  <view class="add-btn" bindtap="goToAddChild">
+    <text>＋ 添加宝宝</text>
+  </view>
+</view>

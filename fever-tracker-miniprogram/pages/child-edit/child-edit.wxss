@@ -1,0 +1,14 @@
+.container { padding-top: 20rpx; min-height: 100vh; background: var(--bg); }
+
+.form-group { margin-bottom: 30rpx; }
+.form-label { display: block; font-size: 28rpx; font-weight: 600; color: #333; margin-bottom: 16rpx; }
+.form-input { width: 100%; height: 88rpx; background: #f5f5f5; border-radius: var(--radius); padding: 0 24rpx; font-size: 30rpx; box-sizing: border-box; }
+
+.gender-selector { display: flex; gap: 20rpx; }
+.gender-btn { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 30rpx; background: #f5f5f5; border-radius: var(--radius); border: 2rpx solid transparent; font-size: 28rpx; color: #666; }
+.gender-btn.active { background: #FFF1F0; border-color: #FF6B6B; color: #FF6B6B; }
+.gender-icon { font-size: 48rpx; margin-bottom: 10rpx; }
+
+.date-picker-btn { padding: 24rpx; background: #f5f5f5; border-radius: var(--radius); font-size: 28rpx; color: #666; }
+
+.btn-primary { width: 100%; margin-top: 20rpx; }

@@ -1,0 +1,14 @@
+/Users/wanglei/Documents/trae_projects/drink-water/logs/*.log {
+    daily
+    missingok
+    rotate 7
+    compress
+    delaycompress
+    notifempty
+    create 0644 wanglei staff
+    sharedscripts
+    postrotate
+        # 重启服务
+        kill -USR1 $(cat /Users/wanglei/Documents/trae_projects/drink-water/backend.pid 2>/dev/null) 2>/dev/null || true
+    endscript
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.env
+*.pid
+logs/
+instance/
+.claude/
+*.log
+.DS_Store

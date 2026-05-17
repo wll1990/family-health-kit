@@ -1,0 +1,153 @@
+<!-- 记录页 - 语音/手动录入发烧记录 -->
+<view class="container dark-bg">
+  <!-- 孩子选择器 -->
+  <view class="child-selector" bindtap="toggleChildPicker">
+    <view class="child-selector-inner">
+      <text class="child-selector-label">记录对象</text>
+      <view class="child-selector-value">
+        <text>{{selectedChildName || '请选择宝宝'}}</text>
+        <text class="selector-arrow">▼</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 孩子选择下拉 -->
+  <view class="picker-mask" wx:if="{{showChildPicker}}" bindtap="toggleChildPicker"></view>
+  <view class="picker-dropdown" wx:if="{{showChildPicker}}">
+    <view class="picker-item" wx:for="{{children}}" wx:key="id"
+          data-index="{{index}}" bindtap="selectChild">
+      <text>{{item.avatar}} {{item.name}}</text>
+      <text class="picker-check" wx:if="{{item.id === selectedChildId}}">✓</text>
+    </view>
+  </view>
+
+  <!-- 麦克风按钮 -->
+  <view class="mic-section">
+    <view class="mic-button {{isRecording ? 'recording' : ''}}"
+          bindtouchstart="startRecording"
+          bindtouchend="stopRecording"
+          bindtouchcancel="stopRecording">
+      <view class="mic-inner">
+        <text class="mic-icon">🎤</text>
+      </view>
+      <view class="mic-ripple {{isRecording ? 'active' : ''}}"></view>
+    </view>
+    <text class="mic-hint" wx:if="{{!isRecording}}">长按录音</text>
+    <text class="mic-hint recording-hint" wx:if="{{isRecording}}">
+      录音中 {{recordSeconds}}s · 松手停止
+    </text>
+  </view>
+
+  <!-- 语音文字输入区 -->
+  <view class="voice-input-section" wx:if="{{voiceMode}}">
+    <view class="voice-header flex-between">
+      <text class="voice-title">语音内容</text>
+      <text class="voice-dismiss" bindtap="dismissVoiceMode">✕</text>
+    </view>
+    <textarea class="voice-textarea"
+              placeholder="请在此输入您说的话，如：宝宝38度5，吃了美林"
+              value="{{voiceText}}"
+              bindinput="onVoiceTextInput"
+              maxlength="500"
+              auto-height />
+    <!-- 解析结果提示 -->
+    <view class="parsed-preview" wx:if="{{parsedResult}}">
+      <text class="parsed-title">✅ 已识别：</text>
+      <view class="parsed-items">
+        <text class="parsed-item" wx:if="{{parsedResult.temperature}}">
+          体温 {{parsedResult.temperature}}°C
+        </text>
+        <text class="parsed-item" wx:if="{{parsedResult.medicine}}">
+          用药 {{parsedResult.medicine}}
+        </text>
+        <text class="parsed-item" wx:for="{{parsedResult.symptoms}}" wx:key="*this">
+          {{item}}
+        </text>
+      </view>
+      <text class="parsed-hint">已自动填入下方表单，请确认后保存</text>
+    </view>
+  </view>
+
+  <!-- 手动录入表单 -->
+  <scroll-view class="form-section" scroll-y>
+    <!-- 体温 -->
+    <view class="form-group">
+      <text class="form-label">体温 (°C)</text>
+      <view class="temp-presets">
+        <view class="temp-btn {{temperature === item ? 'active temp-active' : ''}}"
+              wx:for="{{tempPresets}}" wx:key="*this"
+              data-temp="{{item}}"
+              bindtap="selectTempPreset">
+          {{item}}
+        </view>
+      </view>
+      <input class="form-input temp-input"
+             type="digit"
+             placeholder="手动输入 (34.0-43.0)"
+             value="{{temperature}}"
+             bindinput="onTempInput"
+             maxlength="4" />
+    </view>
+
+    <!-- 用药 -->
+    <view class="form-group">
+      <text class="form-label">用药</text>
+      <view class="med-presets">
+        <view class="med-btn {{medicine === item.value && item.value !== '' ? 'active med-active' : ''}}"
+              wx:for="{{medicinePresets}}" wx:key="value"
+              data-med="{{item.value}}"
+              bindtap="selectMedicine">
+          {{item.name}}
+        </view>
+      </view>
+      <input class="form-input" wx:if="{{medicine === ''}}"
+             placeholder="输入药品名称"
+             value="{{medicine}}"
+             bindinput="onMedicineInput" />
+    </view>
+
+    <!-- 症状 -->
+    <view class="form-group">
+      <text class="form-label">症状（可多选）</text>
+      <view class="symptom-list">
+        <view class="symptom-btn {{item.checked ? 'checked' : ''}}"
+              wx:for="{{symptomOptions}}" wx:key="name"
+              data-index="{{index}}"
+              bindtap="toggleSymptom">
+          {{item.name}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-group">
+      <text class="form-label">备注</text>
+      <textarea class="form-textarea"
+                placeholder="精神状态、特殊情况等"
+                value="{{notes}}"
+                bindinput="onNotesInput"
+                maxlength="200"
+                auto-height />
+    </view>
+
+    <!-- 时间 -->
+    <view class="form-group">
+      <text class="form-label">测量时间</text>
+      <view class="flex-row">
+        <picker mode="time" value="{{recordTime}}" bindchange="onTimeChange">
+          <view class="time-picker-btn">{{recordTime || '选择时间'}}</view>
+        </picker>
+        <text class="now-btn" bindtap="setToNow">现在</text>
+      </view>
+    </view>
+
+    <!-- 保存按钮 -->
+    <button class="btn-primary save-btn" bindtap="saveRecord"
+            disabled="{{saving}}"
+            loading="{{saving}}">
+      保存记录
+    </button>
+
+    <view style="height: 40rpx;"></view>
+  </scroll-view>
+</view>

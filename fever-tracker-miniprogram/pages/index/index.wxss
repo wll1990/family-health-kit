@@ -1,0 +1,109 @@
+/* 首页样式 */
+.container {
+  padding-bottom: 40rpx;
+}
+
+.children-list {
+  padding-top: 10rpx;
+}
+
+.child-card {
+  position: relative;
+  transition: all 0.2s;
+}
+
+.child-card:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.child-avatar {
+  font-size: 80rpx;
+  width: 100rpx;
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.8);
+  border-radius: 50%;
+}
+
+.child-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.temp-status {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.arrow {
+  font-size: 48rpx;
+  color: #ccc;
+  margin-left: 10rpx;
+}
+
+.record-btn {
+  width: 64rpx;
+  height: 64rpx;
+  background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 107, 0.3);
+}
+
+.record-btn:active {
+  transform: scale(0.9);
+}
+
+.record-btn-text {
+  font-size: 36rpx;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: #bbb;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.add-btn {
+  margin: 30rpx 20rpx;
+  padding: 28rpx;
+  text-align: center;
+  border: 2rpx dashed #ddd;
+  border-radius: var(--radius-lg);
+  color: #999;
+  font-size: 28rpx;
+}
+
+.add-btn:active {
+  background: #f9f9f9;
+  border-color: #FF6B6B;
+  color: #FF6B6B;
+}
